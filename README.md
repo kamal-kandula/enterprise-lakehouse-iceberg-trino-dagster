@@ -10,9 +10,9 @@ A partition-manifest exercise for organizing event data into date-based lakehous
 
 The core builds deterministic partition summaries and duplicate-key diagnostics. Iceberg catalog, Trino, and Dagster services need a configured runtime.
 
-## Technology
+## Technology actually implemented
 
-Python SQL dbt Dagster AWS S3 Apache Iceberg Trino Databricks Spark Delta Lake Qdrant LangGraph MLflow
+Python, FastAPI, and deterministic partition-manifest logic. The repository name describes the intended Iceberg/Trino/Dagster architecture, but those services and integrations are not implemented in the current code. They are not represented as completed experience.
 
 ## Run locally
 
@@ -43,7 +43,7 @@ The domain logic is kept separate from cloud services and external providers. Th
 
 ## Next engineering steps
 
-The next step is to connect the relevant managed service, add an integration test against that service, and record the runtime configuration used. Those steps should be completed before describing the project as deployed.
+The next step is to add an Iceberg catalog-backed table definition, a Trino query integration, and a Dagster asset/job with local unit tests. Until then, describe this as a partition-manifest prototype rather than an implemented Iceberg/Trino/Dagster platform.
 
 ## License
 
