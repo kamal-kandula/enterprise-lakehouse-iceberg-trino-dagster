@@ -16,10 +16,13 @@ def validate_records(records: Any) -> list[str]:
             continue
         if not isinstance(row.get("record_id"), str) or not row["record_id"].strip():
             errors.append(f"record[{index}].record_id must be non-empty text")
+        event_date = row.get("event_date")
         try:
-            date.fromisoformat(str(row.get("event_date", "")))
-        except ValueError:
-            errors.append(f"record[{index}].event_date must be YYYY-MM-DD")
+            parsed_date = date.fromisoformat(str(event_date))
+            if parsed_date.isoformat() != event_date:
+                raise ValueError
+        except (TypeError, ValueError):
+            errors.append(f"record[{index}].event_date must be a valid YYYY-MM-DD date")
     return errors
 
 
