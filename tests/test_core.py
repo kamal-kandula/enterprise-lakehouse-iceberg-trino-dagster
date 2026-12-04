@@ -35,3 +35,11 @@ def test_non_object_row_is_rejected():
 
 def test_empty_input():
     assert core.analyze([])["partition_manifest"] == []
+
+
+@pytest.mark.parametrize("event_date", ["20260101", "2026-02-30", "2026-1-01"])
+def test_partition_date_must_be_valid_iso_calendar_date(event_date):
+    assert any(
+        "valid YYYY-MM-DD" in error
+        for error in core.validate_records([{"record_id": "r1", "event_date": event_date}])
+    )
